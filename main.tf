@@ -26,7 +26,7 @@ resource "azurerm_resource_group" "rg" {
   location = var.location
 
   tags = {
-    project = "tf-pipeline-lab"
+    project = "rejected-change"
   }
 }
 
