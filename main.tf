@@ -22,7 +22,7 @@ provider "azurerm" {
 }
 
 resource "azurerm_resource_group" "rg" {
-  name = "${var.env}-pipeline-rg"
+  name     = "${var.env}-pipeline-rg"
   location = var.location
 }
 
