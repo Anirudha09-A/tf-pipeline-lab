@@ -24,6 +24,10 @@ provider "azurerm" {
 resource "azurerm_resource_group" "rg" {
   name     = "${var.env}-pipeline-rg"
   location = var.location
+
+  tags = {
+    project = "tf-pipeline-lab"
+  }
 }
 
 resource "azurerm_virtual_network" "vnet" {
