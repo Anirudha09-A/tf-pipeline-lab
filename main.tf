@@ -26,7 +26,8 @@ resource "azurerm_resource_group" "rg" {
   location = var.location
 
   tags = {
-    project = "tf-pipeline-lab"
+    project     = "tf-pipeline-lab"
+    cost_center = "1001"
   }
 }
 
@@ -94,7 +95,8 @@ resource "azurerm_network_interface" "db_nic" {
   }
 
   tags = {
-    project = "tf-pipeline-lab"
+    project     = "tf-pipeline-lab"
+    cost_center = "1001"
   }
 }
 
@@ -115,7 +117,8 @@ resource "azurerm_network_interface" "web_nic" {
   }
 
   tags = {
-    project = "tf-pipeline-lab"
+    project     = "tf-pipeline-lab"
+    cost_center = "1001"
   }
 }
 
@@ -158,5 +161,8 @@ resource "azurerm_network_interface" "mgmt_nic" {
     private_ip_address            = "10.10.4.10"
   }
 
-  tags = { project = "tf-pipeline-lab" }
+  tags = {
+    project     = "tf-pipeline-lab"
+    cost_center = "1001"
+  }
 }
