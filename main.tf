@@ -145,3 +145,18 @@ resource "azurerm_subnet_network_security_group_association" "web" {
   subnet_id                 = azurerm_subnet.web.id
   network_security_group_id = azurerm_network_security_group.web_nsg.id
 }
+
+resource "azurerm_network_interface" "mgmt_nic" {
+  name                = "${var.env}-mgmt-nic"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+
+  ip_configuration {
+    name                          = "internal"
+    subnet_id                     = azurerm_subnet.mgmt.id
+    private_ip_address_allocation = "Static"
+    private_ip_address            = "10.10.4.10"
+  }
+
+  tags = { project = "tf-pipeline-lab" }
+}
