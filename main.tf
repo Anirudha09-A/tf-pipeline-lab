@@ -81,3 +81,23 @@ resource "azurerm_network_interface" "app_nic" {
   }
 }
 
+resource "azurerm_network_interface" "db_nic" {
+  name                = "${var.env}-db-nic"
+  location            = azurerm_resource_group.rg.location
+  resource_group_name = azurerm_resource_group.rg.name
+
+  ip_configuration {
+    name                          = "internal"
+    subnet_id                     = azurerm_subnet.db.id
+    private_ip_address_allocation = "Static"
+    private_ip_address            = "10.10.2.10"
+  }
+
+  tags = {
+    project = "tf-pipeline-lab"
+  }
+}
+
+output "db_nic_private_ip" {
+  value = azurerm_network_interface.db_nic.private_ip_address
+}
